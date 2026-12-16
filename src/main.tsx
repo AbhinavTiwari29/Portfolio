@@ -10,7 +10,12 @@ import {
   useParams,
   Navigate,
 } from "react-router-dom";
-import { motion, AnimatePresence, MotionConfig } from "motion/react";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+  useReducedMotion,
+} from "motion/react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -21,17 +26,57 @@ import {
   Copy,
   Check,
   MapPin,
+  GraduationCap,
+  PanelsTopLeft,
+  Server,
+  Database,
+  Cloud,
+  Wrench,
+  CodeXml,
+  Network,
+  Workflow,
+  Boxes,
+  HardDrive,
+  KeyRound,
+  GitPullRequest,
+  ScrollText,
+  Repeat2,
+  Terminal,
+  Cable,
+  DatabaseZap,
+  Table2,
 } from "lucide-react";
 import {
+  SiTypescript,
+  SiJavascript,
+  SiRedux,
+  SiHtml5,
+  SiCss,
+  SiTailwindcss,
+  SiExpress,
+  SiGraphql,
+  SiApollographql,
+  SiCplusplus,
+  SiMysql,
+  SiRedis,
+  SiApachekafka,
+  SiGooglecloud,
+  SiNginx,
+  SiJest,
+  SiJunit5,
+  SiElastic,
+  SiGit,
+  SiGithub,
+  SiClaude,
   SiReact,
   SiNextdotjs,
-  SiTypescript,
+  SiMongodb,
   SiNodedotjs,
   SiPostgresql,
   SiDocker,
-  SiGraphql,
+  SiNestjs,
 } from "react-icons/si";
-import { FaAws } from "react-icons/fa";
+import { FaAws, FaJava } from "react-icons/fa";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
@@ -39,30 +84,17 @@ import p from "./portfolio.json";
 import { Stack } from "./Stack";
 
 const pages = ["Home", "Work", "Stack", "About"];
-const logos = [
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiNodedotjs,
-  SiPostgresql,
-  SiGraphql,
-  FaAws,
-  SiDocker,
-];
-const {
-  Frontend,
-  Backend,
-  "Data & messaging": data,
-  "Cloud & delivery": cloud,
-} = p.stack;
-const names = [
-  ...Frontend.slice(0, 3),
-  Backend[0],
-  data[0],
-  Backend[3],
-  cloud[0],
-  cloud[5],
-];
+const logos: Record<string, typeof SiReact> = {
+  "Node.js": SiNodedotjs,
+  NestJS: SiNestjs,
+  Java: FaJava,
+  React: SiReact,
+  "Next.js": SiNextdotjs,
+  MongoDB: SiMongodb,
+  PostgreSQL: SiPostgresql,
+  AWS: FaAws,
+  Docker: SiDocker,
+};
 function Header() {
   const [open, set] = useState(false);
   return (
@@ -134,12 +166,15 @@ function Home() {
         <Stack />
       </section>
       <Link to="/stack" className="wrap logos">
-        {logos.map((Icon, i) => (
-          <div key={i}>
-            <Icon />
-            {names[i]}
-          </div>
-        ))}
+        {p.featuredStack.map((name) => {
+          const Icon = logos[name];
+          return (
+            <div key={name}>
+              {Icon && <Icon aria-hidden="true" />}
+              {name}
+            </div>
+          );
+        })}
       </Link>
       <Work preview />
     </>
@@ -209,21 +244,112 @@ function Study() {
     </section>
   );
 }
+const categoryIcons: Record<string, typeof CodeXml> = {
+  Frontend: PanelsTopLeft,
+  Backend: Server,
+  "Data & messaging": Database,
+  "Cloud & delivery": Cloud,
+  "Quality & tools": Wrench,
+};
+
+const skillIcons: Record<string, typeof SiReact | typeof CodeXml> = {
+  ...logos,
+  TypeScript: SiTypescript,
+  "JavaScript (ES6+)": SiJavascript,
+  "Redux Toolkit": SiRedux,
+  "Context API": Network,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  "Tailwind CSS": SiTailwindcss,
+  "Express.js": SiExpress,
+  REST: Cable,
+  GraphQL: SiGraphql,
+  "Apollo Server": SiApollographql,
+  Microservices: Boxes,
+  "C++": SiCplusplus,
+  MySQL: SiMysql,
+  SQL: Table2,
+  Redis: SiRedis,
+  Kafka: SiApachekafka,
+  MSSQL: Database,
+  Oracle: DatabaseZap,
+  DMS: Workflow,
+  S3: HardDrive,
+  "Secrets Manager": KeyRound,
+  GCP: SiGooglecloud,
+  NGINX: SiNginx,
+  "CI/CD": Repeat2,
+  Jest: SiJest,
+  JUnit: SiJunit5,
+  "Elastic APM": SiElastic,
+  Git: SiGit,
+  GitHub: SiGithub,
+  Agile: Workflow,
+  "Code reviews": GitPullRequest,
+  Logging: ScrollText,
+  "Claude Code": SiClaude,
+  Codex: Terminal,
+};
 function Skills() {
+  const reduced = useReducedMotion();
   return (
-    <section className="wrap page">
-      <div className="mono">Technologies</div>
-      <h1>
-        My stack<span>.</span>
-      </h1>
-      {Object.entries(p.stack).map(([area, items]) => (
-        <div key={area} className="row flex-wrap items-center">
-          <h3 className="md:w-1/3">{area}</h3>
-          <div className="md:flex-1 pb-5">
-            <Tags items={items} />
-          </div>
+    <section className="wrap page stack-page">
+      <motion.div
+        className="stack-intro"
+        initial={reduced ? false : { x: -48 }}
+        animate={{ x: 0 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+      >
+        <div className="mono flex items-center gap-3">
+          <span className="w-9 h-px bg-current" />
+          Technologies
         </div>
-      ))}
+        <h1>
+          My stack<span>.</span>
+        </h1>
+      </motion.div>
+      {Object.entries(p.stack).map(([area, items], index) => {
+        const Icon = categoryIcons[area] ?? CodeXml;
+        return (
+          <motion.div
+            key={area}
+            className="skill-row"
+            initial={
+              reduced ? false : { opacity: 0, x: index % 2 ? "14%" : "-14%" }
+            }
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{
+              duration: reduced ? 0 : 0.7,
+              delay: reduced ? 0 : index === 0 ? 0.08 : index === 1 ? 0.18 : 0,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <div>
+              <div className="mono flex items-center gap-3">
+                <Icon aria-hidden="true" size={22} strokeWidth={1.6} />
+                <span className="w-8 h-px bg-current opacity-40" />
+                {String(index + 1).padStart(2, "0")}
+              </div>
+              <h2>{area}</h2>
+              <p>
+                {p.stackDescriptions[area as keyof typeof p.stackDescriptions]}
+              </p>
+            </div>
+            <ul>
+              {items.map((item) => {
+                const Logo = skillIcons[item] ?? CodeXml;
+                return (
+                  <li key={item}>
+                    <Logo aria-hidden="true" size={21} />
+                    {item}
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        );
+      })}
     </section>
   );
 }
@@ -248,7 +374,31 @@ function About() {
           </div>
         </div>
       ))}
-      <p>{p.education}</p>
+      <section
+        aria-labelledby="education"
+        className="mt-6 border-t border-white/15 pt-10"
+      >
+        <h2 id="education" className="flex items-center gap-3">
+          <GraduationCap
+            aria-hidden="true"
+            className="text-lime-300"
+            size={32}
+          />
+          Education
+        </h2>
+        <ol className="grid gap-4 lg:grid-cols-3">
+          {p.education.map(({ qualification, institution, years }) => (
+            <li
+              key={qualification}
+              className="rounded-2xl border border-white/10 bg-white/[.025] p-6 transition-colors hover:border-lime-300/40"
+            >
+              <div className="mono">{years}</div>
+              <h3 className="mt-4">{qualification}</h3>
+              <p>{institution}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </section>
   );
 }

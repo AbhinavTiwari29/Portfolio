@@ -176,6 +176,18 @@ p {
   line-height: 1.1;
   margin: 18px 0 48px;
 }
+#education {
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+}
+#education + ol h3 {
+  font-size: clamp(20px, 1.6vw, 24px);
+}
+#education + ol p {
+  font-size: 16px;
+  line-height: 1.5;
+}
 .row {
   display: flex;
   gap: 32px;
@@ -220,10 +232,10 @@ textarea {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
 }
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
   .logos {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     row-gap: 26px;
   }
   .wrap {
@@ -261,8 +273,10 @@ textarea {
     width: 110%;
   }
   .logos {
-    grid-template-columns: repeat(2, 1fr);
-    padding-left: 6%;
+    gap: 22px 6px;
+  }
+  .logos div {
+    flex-direction: column;
   }
   .row {
     gap: 12px;
@@ -282,5 +296,85 @@ textarea {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.stack-page {
+  padding-block: clamp(48px, 5vw, 80px);
+}
+.stack-page h1 {
+  margin-bottom: clamp(32px, 3vw, 52px);
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 5%;
+  padding: clamp(30px, 3.5vw, 52px) 0;
+  border-top: 1px solid #ffffff21;
+}
+.skill-row h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  letter-spacing: -0.045em;
+  margin: 15px 0 10px;
+}
+.skill-row p {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 36ch;
+}
+.skill-row ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: center;
+}
+.skill-row li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #ffffff12;
+  background: #111417;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e1e5e9;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+}
+.skill-row li svg {
+  color: #adb8c3;
+  flex: none;
+  transition: color 0.25s;
+}
+.skill-row li:hover {
+  background: #171e14;
+  border-color: #bafa6350;
+}
+.skill-row li:hover svg {
+  color: var(--lime);
+}
+@media (max-width: 1000px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .skill-row p {
+    max-width: none;
+  }
+}
+@media (max-width: 680px) {
+  .skill-row ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .skill-row li {
+    padding: 12px 9px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .skill-row li svg {
+    width: 17px;
   }
 }

@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "Abhinav Tiwari",
   "role": "Full-Stack Engineer & Technical Lead",
   "location": "Noida, India",
@@ -14,6 +14,13 @@
     "Portfolio",
     "Other"
   ],
+  "stackDescriptions": {
+    "Frontend": "I build responsive interfaces with reusable components and shared state.",
+    "Backend": "I design APIs and services for authentication, payments and order processing.",
+    "Data & messaging": "I store orders, cache short-lived data and move events between services.",
+    "Cloud & delivery": "I deploy applications, automate releases and support database migrations.",
+    "Quality & tools": "I test changes, review code and trace issues in production."
+  },
   "stack": {
     "Frontend": [
       "React",
@@ -28,6 +35,7 @@
     ],
     "Backend": [
       "Node.js",
+      "NestJS",
       "Express.js",
       "REST",
       "GraphQL",
@@ -122,5 +130,32 @@
       "Delivered responsive web applications and REST APIs for clients."
     ]
   ],
-  "education": "B.Tech, Dr. A.P.J. Abdul Kalam Technical University (2015–2019)"
+  "education": [
+    {
+      "qualification": "B.Tech",
+      "institution": "Dr. A.P.J. Abdul Kalam Technical University",
+      "years": "2015–2019"
+    },
+    {
+      "qualification": "Intermediate (Class XII)",
+      "institution": "Allahabad Public School, Allahabad, UP",
+      "years": "2013–2014"
+    },
+    {
+      "qualification": "High School (Class X)",
+      "institution": "Central Academy, Allahabad, UP",
+      "years": "2011–2012"
+    }
+  ],
+  "featuredStack": [
+    "Node.js",
+    "NestJS",
+    "Java",
+    "React",
+    "Next.js",
+    "MongoDB",
+    "PostgreSQL",
+    "AWS",
+    "Docker"
+  ]
 }
