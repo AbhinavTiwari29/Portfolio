@@ -1,0 +1,126 @@
+﻿{
+  "name": "Abhinav Tiwari",
+  "role": "Full-Stack Engineer & Technical Lead",
+  "location": "Noida, India",
+  "email": "abhinavtiwari.0796@gmail.com",
+  "resume": "/Abhinav_Tiwari.pdf",
+  "intro": "I build fast, intuitive websites and the systems behind them. 5+ years working across the stack, from React interfaces to cloud infrastructure.",
+  "availability": "Available for projects",
+  "contact": "From a personal site to an online store or a custom web application, I can help you plan, build and launch your website.",
+  "services": [
+    "Business website",
+    "E-commerce",
+    "Web application",
+    "Portfolio",
+    "Other"
+  ],
+  "stack": {
+    "Frontend": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux Toolkit",
+      "Context API",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS"
+    ],
+    "Backend": [
+      "Node.js",
+      "Express.js",
+      "REST",
+      "GraphQL",
+      "Apollo Server",
+      "Microservices",
+      "Java",
+      "C++"
+    ],
+    "Data & messaging": [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "SQL",
+      "Redis",
+      "Kafka",
+      "MSSQL",
+      "Oracle"
+    ],
+    "Cloud & delivery": [
+      "AWS",
+      "DMS",
+      "S3",
+      "Secrets Manager",
+      "GCP",
+      "Docker",
+      "NGINX",
+      "CI/CD"
+    ],
+    "Quality & tools": [
+      "Jest",
+      "JUnit",
+      "Elastic APM",
+      "Git",
+      "GitHub",
+      "Agile",
+      "Code reviews",
+      "Logging",
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  "work": [
+    {
+      "id": "commerce",
+      "title": "Event-driven commerce",
+      "summary": "Connecting the steps between a customer signing in and placing a paid order.",
+      "tools": ["Node.js", "Kafka", "PostgreSQL", "Redis", "Razorpay"],
+      "detail": "At Xcelore, I worked on e-commerce microservices for authentication, orders and payments. The services needed to handle short-lived login codes alongside order records that must persist.",
+      "engineering": "I used Redis for one-time passwords, PostgreSQL for order management and Razorpay for payments. Kafka carried events between services, allowing components to react to changes in an order."
+    },
+    {
+      "id": "migration",
+      "title": "Cloud database migration",
+      "summary": "Supporting a move from Microsoft SQL Server to Oracle with AWS Database Migration Service.",
+      "tools": ["AWS DMS", "MSSQL", "Oracle", "S3"],
+      "detail": "At Xcelore, I supported the engineering team during a database migration between two different database engines. My broader cloud responsibilities included storage and credential management.",
+      "engineering": "I worked with AWS DMS to move data from SQL Server to Oracle. I also worked with S3 for object storage and Secrets Manager to keep credentials separate from application code."
+    },
+    {
+      "id": "offline",
+      "title": "Offline infrastructure",
+      "summary": "Delivering a full-stack application on physical servers isolated from the public internet.",
+      "tools": ["React", "Node.js", "MongoDB"],
+      "detail": "At UV Technologies, I developed features across the application and deployed them in an air-gapped environment with strict security standards.",
+      "engineering": "The React interface, Node.js backend and MongoDB data layer had to operate inside the isolated environment. Deployment planning had to account for dependencies that would normally be fetched online."
+    }
+  ],
+  "bio": "I started out building MERN applications for freelance clients. Today I lead seven developers at Xcelore, where I have progressed from software engineer to senior engineer and then associate technical lead. I enjoy working through architectural decisions with my team and helping new engineers ship their first features.",
+  "history": [
+    [
+      "Oct 2023 - Present",
+      "Xcelore",
+      "Associate Technical Lead",
+      "Led development across 15+ web applications, ran 6+ technical boot camps and trained 15+ hires."
+    ],
+    [
+      "Jun - Oct 2023",
+      "UV Technologies",
+      "Software Engineer",
+      "Built full-stack features and deployed to air-gapped physical servers."
+    ],
+    [
+      "Aug 2022 - Jun 2023",
+      "Trikara Technologies",
+      "Software Engineer",
+      "Integrated REST APIs and deployed JavaScript applications using Docker and NGINX."
+    ],
+    [
+      "Aug 2021 - Aug 2022",
+      "Freelance",
+      "MERN Stack Developer",
+      "Delivered responsive web applications and REST APIs for clients."
+    ]
+  ],
+  "education": "B.Tech, Dr. A.P.J. Abdul Kalam Technical University (2015–2019)"
+}
