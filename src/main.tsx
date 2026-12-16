@@ -117,7 +117,6 @@ function Home() {
             {p.name.split(" ")[0]}
             <br />
             {p.name.split(" ")[1]}
-            <span>.</span>
           </h1>
           <h2 className="font-semibold text-[clamp(18px,2vw,30px)] tracking-tight">
             {p.role}
