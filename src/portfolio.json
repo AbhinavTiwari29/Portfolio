@@ -22,17 +22,6 @@
     "Quality & tools": "I test changes, review code and trace issues in production."
   },
   "stack": {
-    "Frontend": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript (ES6+)",
-      "Redux Toolkit",
-      "Context API",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS"
-    ],
     "Backend": [
       "Node.js",
       "NestJS",
@@ -43,6 +32,17 @@
       "Microservices",
       "Java",
       "C++"
+    ],
+    "Frontend": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux Toolkit",
+      "Context API",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS"
     ],
     "Data & messaging": [
       "PostgreSQL",
