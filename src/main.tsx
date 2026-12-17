@@ -1,7 +1,7 @@
 ﻿import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
-  HashRouter,
+  BrowserRouter,
   Link,
   NavLink,
   Routes,
@@ -20,9 +20,22 @@ import {
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
+  ShoppingBag,
+  ShoppingCart,
+  Factory,
+  Activity,
+  Ticket,
+  Fingerprint,
+  Search,
+  CreditCard,
+  Truck,
+  FilePenLine,
+  BookOpen,
+  ClipboardCheck,
+  UserRound,
+  ShieldCheck,
+  QrCode,
   Download,
-  Menu,
-  X,
   Copy,
   Check,
   MapPin,
@@ -76,6 +89,7 @@ import {
   SiDocker,
   SiNestjs,
 } from "react-icons/si";
+import { BsOpenai } from "react-icons/bs";
 import { FaAws, FaJava } from "react-icons/fa";
 import "@fontsource-variable/manrope";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -85,6 +99,8 @@ import { Stack } from "./Stack";
 
 const pages = ["Home", "Work", "Stack", "About"];
 const logos: Record<string, typeof SiReact> = {
+  Claude: SiClaude,
+  ChatGPT: BsOpenai,
   "Node.js": SiNodedotjs,
   NestJS: SiNestjs,
   Java: FaJava,
@@ -96,42 +112,29 @@ const logos: Record<string, typeof SiReact> = {
   Docker: SiDocker,
 };
 function Header() {
-  const [open, set] = useState(false);
   return (
     <header>
       <div className="wrap flex items-center justify-between h-21">
         <Link
           to="/"
-          onClick={() => set(false)}
           aria-label="Home"
           className="font-extrabold text-3xl tracking-[-.09em]"
         >
           AT<span>.</span>
         </Link>
-        <nav className={open ? "open" : ""}>
+        <nav aria-label="Main">
           {pages.map((name, i) => (
             <NavLink
               key={name}
-              onClick={() => set(false)}
               to={i ? "/" + name.toLowerCase() : "/"}
             >
               {name}
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <Link className="btn small" to="/contact" onClick={() => set(false)}>
-            Let's talk <ArrowUpRight />
-          </Link>
-          <button
-            aria-expanded={open}
-            aria-label="Toggle navigation"
-            className="md:hidden"
-            onClick={() => set(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
+        <Link className="btn small" to="/contact">
+          Let's talk <ArrowUpRight />
+        </Link>
       </div>
     </header>
   );
@@ -191,35 +194,49 @@ function Tags({ items }: { items: string[] }) {
     </div>
   );
 }
+type Project = (typeof p.work)[number];
+const flowIcons: Record<string, typeof ShoppingBag[]> = {
+  commerce: [ShoppingBag, ShoppingCart, Truck],
+  "lg-defect-shield": [Factory, Activity, ClipboardCheck],
+  ucic: [FilePenLine, Fingerprint, Search],
+  mpvm: [UserRound, CreditCard, Ticket],
+  vaidik: [FilePenLine, ClipboardCheck, BookOpen],
+  upsc: [UserRound, ShieldCheck, QrCode],
+};
+
+function ProjectFlow({ project }: { project: Project }) {
+  return (
+    <ol className="project-flow" aria-label="Project workflow">
+      {flowIcons[project.id].map((Icon, index) => (
+        <li key={project.flow[index]}>
+          <Icon aria-hidden="true" />
+          {project.flow[index]}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function Work({ preview = false }) {
   const Heading = preview ? "h2" : "h1";
   return (
     <section className="wrap page">
       <div className="mono">Case studies</div>
-      <Heading>
-        Selected work<span>.</span>
-      </Heading>
-      {p.work.map((w, i) => (
-        <motion.div
-          key={w.id}
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <Link className="row group" to={"/work/" + w.id}>
-            <div className="mono">0{i + 1}</div>
-            <div className="flex-1">
+      <Heading>Selected work<span>.</span></Heading>
+      <div className="project-grid">
+        {p.work.map((w) => (
+          <Link key={w.id} className="project-card" data-project={w.id} to={"/work/" + w.id}>
+            <ProjectFlow project={w} />
+            <div className="project-body">
+              <div className="mono">{w.domain}</div>
               <h3>{w.title}</h3>
               <p>{w.summary}</p>
-              <Tags items={w.tools} />
+              <Tags items={w.tools.slice(0, w.featuredToolCount ?? 4)} />
+              <div className="project-action">Read case study <ArrowUpRight size={19} /></div>
             </div>
-            <ArrowUpRight
-              className="group-hover:text-lime-300 transition"
-              size={30}
-            />
           </Link>
-        </motion.div>
-      ))}
+        ))}
+      </div>
     </section>
   );
 }
@@ -228,19 +245,39 @@ function Study() {
   const w = p.work.find((x) => x.id === id);
   if (!w) return <Navigate to="/work" replace />;
   return (
-    <section className="wrap page">
-      <Link className="mono flex gap-2 mb-8" to="/work">
-        <ArrowLeft size={16} />
-        All work
+    <section className="wrap page study" data-project={w.id}>
+      <Link className="mono inline-flex gap-2 mb-10" to="/work">
+        <ArrowLeft size={16} /> All work
       </Link>
-      <h1>
-        {w.title}
-        <span>.</span>
-      </h1>
-      <p>{w.detail}</p>
-      <Tags items={w.tools} />
-      <h3 className="mt-12">Engineering decisions</h3>
-      <p>{w.engineering}</p>
+      <div className="study-layout">
+        <div>
+          <div className="mono">{w.company ? w.company + " · " + w.period : w.domain}</div>
+          <h1>{w.title}<span>.</span></h1>
+          <p>{w.summary}</p>
+          {w.website && (
+            <a className="btn mt-6" href={w.website} target="_blank" rel="noopener noreferrer">
+              Visit {w.title} <ArrowUpRight />
+            </a>
+          )}
+          <div className="study-result">
+            <div className="mono mb-2">{w.goal ? "Project goal · In development" : "Outcome"}</div>
+            <p>{w.goal ?? w.result}</p>
+          </div>
+          {w.decisions.map(([title, body]) => (
+            <section key={title} className="mt-10">
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </section>
+          ))}
+        </div>
+        <aside>
+          <ProjectFlow project={w} />
+          <div className="p-6">
+            <div className="mono">Technology stack</div>
+            <Tags items={w.tools} />
+          </div>
+        </aside>
+      </div>
     </section>
   );
 }
@@ -526,8 +563,13 @@ function App() {
     </MotionConfig>
   );
 }
+// Preserve bookmarks from the original hash router.
+if (location.pathname === "/" && location.hash.startsWith("#/")) {
+  history.replaceState(null, "", location.origin + location.hash.slice(1));
+}
+
 createRoot(document.getElementById("root")!).render(
-  <HashRouter>
+  <BrowserRouter>
     <App />
-  </HashRouter>,
+  </BrowserRouter>,
 );

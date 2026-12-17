@@ -12,11 +12,11 @@ try {
   await p.screenshot({ path: "preview.png" });
   await p.getByText("View work").click();
   await p.waitForTimeout(700);
-  await p.locator("a.row").first().click();
-  await p.waitForSelector("h3");
+  await p.locator(".project-card").first().click();
+  await p.waitForSelector(".study h1");
   await p.setViewportSize({ width: 375, height: 810 });
   for (const route of ["stack", "about", "", "contact"]) {
-    await p.goto("http://localhost:4173/#/" + route);
+    await p.goto("http://localhost:4173/" + route);
     await p.waitForTimeout(700);
     console.log(
       route,

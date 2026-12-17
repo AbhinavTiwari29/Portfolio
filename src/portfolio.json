@@ -80,27 +80,101 @@
   "work": [
     {
       "id": "commerce",
-      "title": "Event-driven commerce",
-      "summary": "Connecting the steps between a customer signing in and placing a paid order.",
-      "tools": ["Node.js", "Kafka", "PostgreSQL", "Redis", "Razorpay"],
-      "detail": "At Xcelore, I worked on e-commerce microservices for authentication, orders and payments. The services needed to handle short-lived login codes alongside order records that must persist.",
-      "engineering": "I used Redis for one-time passwords, PostgreSQL for order management and Razorpay for payments. Kafka carried events between services, allowing components to react to changes in an order."
+      "title": "Stylishop",
+      "domain": "E-commerce",
+      "company": "Xcelore",
+      "period": "2024 – Present",
+      "flow": ["Catalog", "Cart", "Delivery"],
+      "summary": "I worked on a React storefront for Gulf shoppers and the internal tools that manage inventory, orders and returns.",
+      "tools": ["React", "Java", "Node.js", "Kafka", "PostgreSQL", "Couchbase", "SQL Server", "Redis", "MongoDB", "Express.js", "Elastic data lake", "Microservices"],
+      "featuredToolCount": 5,
+      "decisions": [
+        ["From vendor inventory to storefront", "Vendors upload products and stock levels through Mulin, a catalog admin panel built with MongoDB, Express, React and Node.js. The React storefront reads catalog data through an Elastic data lake and organizes products into Women, Men, Kids and Beauty."],
+        ["Customer accounts and carts", "Java microservices handle registration and login. Redis temporarily stores one-time passwords for sign-in and password changes. The Node.js Quote service handles every cart addition and removal and saves the cart in Couchbase."],
+        ["Placing an order", "Kafka queues order placement requests. A Java API creates orders and stores them in SQL Server. Kafka also carries events that trigger email and SMS updates when an order is processed or its status changes."],
+        ["Fulfillment and returns", "The order management system (OMS) uses a Node.js API to fetch order details from Java services for its React dashboard. Staff use it to generate air waybills and manage returns. A separate MERN dashboard handles customer management."],
+        ["Shared access controls", "Sentinel is a MERN service for managing internal users and API permissions across the admin panels. Before a request reaches a controller, middleware calls Sentinel to verify access. If the user lacks permission, the request stops with HTTP 401."]
+      ],
+      "result": "Customers in Dubai, Saudi Arabia, Kuwait, Qatar and other Gulf markets can order for home delivery. Operations teams can follow those orders from dispatch through returns."
     },
     {
-      "id": "migration",
-      "title": "Cloud database migration",
-      "summary": "Supporting a move from Microsoft SQL Server to Oracle with AWS Database Migration Service.",
-      "tools": ["AWS DMS", "MSSQL", "Oracle", "S3"],
-      "detail": "At Xcelore, I supported the engineering team during a database migration between two different database engines. My broader cloud responsibilities included storage and credential management.",
-      "engineering": "I worked with AWS DMS to move data from SQL Server to Oracle. I also worked with S3 for object storage and Secrets Manager to keep credentials separate from application code."
+      "id": "ucic",
+      "title": "UCIC 2.0",
+      "domain": "Lending",
+      "flow": ["KYC", "UCIC", "Search"],
+      "summary": "I built Java services that assign each borrower a unique customer code and let staff search encrypted records.",
+      "tools": ["Java", "Kafka", "Elasticsearch", "Oracle", "SQL Server", "AWS DMS", "Change data capture"],
+      "decisions": [
+        ["One code per customer", "During onboarding, lending staff collected KYC documents, UPI details, addresses and other information needed for loan disbursement. The application issued a unique customer identification code (UCIC) that staff could use to find the borrower’s record."],
+        ["Searching encrypted records", "We encrypted stored values in two layers. Saving the same name twice produced different ciphertext each time, so the application generated a separate, consistent search token for each name. Staff could search for an exact match and view the decrypted value in the admin panel."],
+        ["Indexing concurrent requests", "One Java service published customer updates to Kafka. A second service consumed those events and used the unique customer ID to index each record in Elasticsearch. This separated search indexing from the onboarding request."],
+        ["Supporting a phased rollout", "I mapped records between SQL Server and Oracle, including cases where one table split into several or several merged into one. A full-load service transformed the existing data. As offices switched over, AWS DMS captured changes and sent them through Kafka. A second service used the source of each change to insert or update the corresponding records in the other database."]
+      ],
+      "result": "Staff could look up borrowers by name even when the stored ciphertext differed. Offices using the original UCIC application and UCIC 2.0 could continue updating customer records during the rollout."
     },
     {
-      "id": "offline",
-      "title": "Offline infrastructure",
-      "summary": "Delivering a full-stack application on physical servers isolated from the public internet.",
-      "tools": ["React", "Node.js", "MongoDB"],
-      "detail": "At UV Technologies, I developed features across the application and deployed them in an air-gapped environment with strict security standards.",
-      "engineering": "The React interface, Node.js backend and MongoDB data layer had to operate inside the isolated environment. Deployment planning had to account for dependencies that would normally be fetched online."
+      "id": "lg-defect-shield",
+      "title": "LG Defect Shield",
+      "domain": "Manufacturing",
+      "flow": ["Plant", "Anomaly", "Report"],
+      "summary": "We’re building a dashboard for LG that helps quality teams trace manufacturing defects to specific production areas.",
+      "tools": ["React", "Node.js", "RBAC", "AI integration", "MSSQL", "Anomaly detection", "Chat assistant"],
+      "featuredToolCount": 5,
+      "decisions": [
+        ["Mapping the factory floor", "Administrators organize each plant by product, production line and area. The Node.js backend retrieves defect measurements from LG’s API so the React dashboard can show where defects occur."],
+        ["Detecting anomalies", "We’re training an AI model on manufacturing data to flag unusual defect patterns. Reports highlight the areas teams should investigate and recommend changes to help prevent repeat defects."],
+        ["Exploring reports through chat", "We’re integrating a chat assistant into the dashboard so quality teams can ask questions about the findings and review AI-generated answers alongside the reports."],
+        ["Controlling access by plant and product", "Administrators assign users to plants and products. After sign-in, role-based access controls determine which data each user can see and which actions they can take."]
+      ],
+      "goal": "Help engineers decide where to investigate first by connecting unusual defect patterns with the affected line, production area and recommended action."
+    },
+    {
+      "id": "mpvm",
+      "title": "Alumni Community",
+      "domain": "Community & events",
+      "website": "https://mpvmalumni.org/",
+      "flow": ["Register", "Pay", "Entry pass"],
+      "summary": "I built the school Alumni website and admin panel so school staff could verify members, publish events and issue entry passes.",
+      "tools": ["Next.js", "Node.js", "Kafka", "Razorpay", "MongoDB", "Redis", "Tailwind CSS", "Cookie-based authentication and authorization"],
+      "decisions": [
+        ["Joining the alumni community", "Former students apply through the public website. I built a searchable member directory where administrators can filter applications by verification status, review details and approve members. Each approved alumnus receives a welcome email."],
+        ["Publishing school events", "Events created in the admin panel appear on the public website alongside school photos and highlights. Alumni can choose an event, enter attendee details and pay through Razorpay."],
+        ["Account access and data storage", "I used cookies for authentication and authorization. MongoDB stored member records, while Redis held one-time passwords temporarily."],
+        ["From payment to entry pass", "I integrated Razorpay for checkout and used Kafka to pass payment events between services. A successful payment registers the participant. Organizers then verify the payment and email the invitation. Approval also makes the entry pass available for download."]
+      ],
+      "result": "The association managed 367 community member records in one dashboard. Organizers could track paid registrations separately from approved passes and export participant lists for each event."
+    },
+    {
+      "id": "vaidik",
+      "title": "Vaidik CMS",
+      "domain": "Education",
+      "company": "Xcelore",
+      "period": "2023 – 2024",
+      "flow": ["Draft", "Review", "Publish"],
+      "summary": "I built a question editor where authors could preview math formulas and send drafts through two levels of review.",
+      "tools": ["React", "TypeScript", "Node.js", "MongoDB", "Redux Toolkit", "Ant Design", "Formik", "Yup", "Express.js", "Mongoose", "JWT", "RBAC", "REST APIs"],
+      "decisions": [
+        ["Writing questions", "I built a rich text editor with formula support, live previews and automatic draft saving. Authors could check a question as students would see it before submitting it."],
+        ["Review and approval", "I built dashboards for employees, reviewers and managers. The interface showed the actions each role could take, and the API checked permissions on every transition and tracked version history."],
+        ["Searching the question bank", "I indexed common filters in MongoDB and moved pagination to the server. Reviewers could filter large sets of questions and act on multiple entries at once."]
+      ],
+      "result": "The approval process reduced manual publishing errors and gave reviewers a record of how each question changed."
+    },
+    {
+      "id": "upsc",
+      "title": "UPSC Gate Pass",
+      "domain": "Government",
+      "company": "UV Technologies",
+      "period": "Jun – Oct 2023",
+      "flow": ["Request", "Approval", "QR pass"],
+      "summary": "I automated visitor access for UPSC, from the first request to a printable gate pass with a unique QR code.",
+      "tools": ["React", "Redux Toolkit", "Express.js", "JWT", "Material UI", "Node.js", "MongoDB / MySQL", "RBAC", "REST APIs", "PDF generation", "QR codes"],
+      "decisions": [
+        ["Tracking a visit", "I built separate portals for visitors, staff and administrators. Visitors could track requests in real time while staff worked through approval queues."],
+        ["Protecting visitor data", "I enforced role permissions in the interface and API, validated visitor details on the server and tracked pending, approved, rejected and expired requests."],
+        ["Issuing the pass", "I generated a PDF with a unique identifier and QR code for entry validation. Visitors could preview, download or print their pass after approval."]
+      ],
+      "result": "Automating approvals and pass generation shortened processing time and reduced manual work for staff."
     }
   ],
   "bio": "I started out building MERN applications for freelance clients. Today I lead seven developers at Xcelore, where I have progressed from software engineer to senior engineer and then associate technical lead. I enjoy working through architectural decisions with my team and helping new engineers ship their first features.",
@@ -149,13 +223,13 @@
   ],
   "featuredStack": [
     "Node.js",
-    "NestJS",
     "Java",
     "React",
     "Next.js",
     "MongoDB",
     "PostgreSQL",
     "AWS",
-    "Docker"
+    "Claude",
+    "ChatGPT"
   ]
 }
